@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.pytest_cache/
+
+# PyInstaller output
+linalg_checker/build/
+linalg_checker/dist/
+
+# OS / editor
+.DS_Store
+.claude/

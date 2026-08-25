@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#f1e3d5"/>
+
+  <!-- left bracket, light-blue offset layer (shifted left + down, outward) -->
+  <g fill="#a1d6dd">
+    <rect x="19" y="20.5" width="8" height="70"/>
+    <rect x="19" y="20.5" width="20" height="8"/>
+    <rect x="19" y="82.5" width="20" height="8"/>
+  </g>
+  <!-- left bracket, dark-teal main layer -->
+  <g fill="#57a6be">
+    <rect x="22" y="17.5" width="8" height="70"/>
+    <rect x="22" y="17.5" width="20" height="8"/>
+    <rect x="22" y="79.5" width="20" height="8"/>
+  </g>
+
+  <!-- right bracket, light-blue offset layer (shifted right + down, outward) -->
+  <g fill="#a1d6dd">
+    <rect x="73" y="20.5" width="8" height="70"/>
+    <rect x="61" y="20.5" width="20" height="8"/>
+    <rect x="61" y="82.5" width="20" height="8"/>
+  </g>
+  <!-- right bracket, dark-teal main layer -->
+  <g fill="#57a6be">
+    <rect x="70" y="17.5" width="8" height="70"/>
+    <rect x="58" y="17.5" width="20" height="8"/>
+    <rect x="58" y="79.5" width="20" height="8"/>
+  </g>
+
+  <!-- question mark, centered in the canvas -->
+  <text x="50" y="50" text-anchor="middle" dominant-baseline="central"
+        font-family="Georgia, 'Times New Roman', serif" font-weight="bold"
+        font-size="58" fill="#a1d6dd">?</text>
+</svg>

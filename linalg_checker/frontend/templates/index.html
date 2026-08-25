@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS3000 Linear Algebra Checker</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div id="app">
+    <section id="left-pane">
+      <h1>Linear Algebra Checker</h1>
+
+      <label class="field">
+        <span>Operation</span>
+        <select id="operation-select"></select>
+      </label>
+      <div id="operation-formula"></div>
+
+      <div class="grid-block">
+        <div class="grid-header"><span>Matrix / vector A</span></div>
+        <div id="grid-a" class="grid-container"></div>
+      </div>
+
+      <div class="grid-block" id="operand-b-block" hidden>
+        <div class="grid-header"><span id="operand-b-label">Operand B</span></div>
+
+        <label class="field-inline" id="b-scalar-toggle-wrap" hidden>
+          <input type="checkbox" id="b-scalar-toggle">
+          use a constant instead of a matrix/vector
+        </label>
+
+        <div id="operand-b-scalar" hidden>
+          <input type="number" id="scalar-input" step="any" value="1">
+        </div>
+        <div id="grid-b" class="grid-container"></div>
+      </div>
+
+      <label class="field-inline" id="augmented-toggle-wrap" hidden>
+        <input type="checkbox" id="augmented-toggle">
+        treat last column of A as the augmented "b" column (shows a "|" divider)
+      </label>
+
+      <div class="extra-params" id="ord-block" hidden>
+        <span>Norm order:</span>
+        <label><input type="radio" name="ord" value="1"> L1</label>
+        <label><input type="radio" name="ord" value="2" checked> L2</label>
+        <label><input type="radio" name="ord" value="inf"> L&infin;</label>
+      </div>
+
+      <div class="extra-params" id="angle-block" hidden>
+        <span>Angle (degrees):</span>
+        <input type="number" id="angle-input" step="any" value="45">
+      </div>
+
+      <div class="extra-params" id="axis-block" hidden>
+        <span>Axis:</span>
+        <label><input type="radio" name="axis" value="x"> x</label>
+        <label><input type="radio" name="axis" value="y"> y</label>
+        <label><input type="radio" name="axis" value="z" checked> z</label>
+      </div>
+
+      <label class="field-inline" id="symbolic-block" hidden>
+        <input type="checkbox" id="symbolic-toggle">
+        show exact sqrt / fraction form (not decimal)
+      </label>
+
+      <button id="compute-btn">Compute</button>
+
+      <div id="result-block">
+        <h2>Result</h2>
+        <div id="result-table-box" class="result-box">
+          <div id="result-table">&mdash;</div>
+        </div>
+        <div class="result-box">
+          <div class="result-box-label">MATLAB / Octave form</div>
+          <div id="result-matlab">&mdash;</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="right-pane">
+      <div class="right-header">
+        <h2>numpy equivalent</h2>
+        <button id="copy-btn">Copy</button>
+      </div>
+      <pre><code id="generated-code"># select an operation and press Compute</code></pre>
+
+      <button id="helper-code-toggle" hidden>Show helper code</button>
+      <div id="helper-code-block" hidden>
+        <div id="helper-code-note">
+          numpy has no built-in method for this — here's the actual code used:
+        </div>
+        <pre><code id="helper-code"></code></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/grid.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
